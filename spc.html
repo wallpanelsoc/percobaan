@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPC Flooring - Wallpanelsoc</title>
+<style>
+  body {margin:0;font-family:Arial,sans-serif;}
+    header {background:#1a1a1a;color:#fff;padding:15px;display:flex;align-items:center;justify-content:space-between;}
+    .logo img {height:80px;border: radius 0px}
+    nav a {color:#ffffff;text-decoration:none;margin:0 10px;}
+    .hero { display:flex; align-items:center; justify-content:space-between; padding:40px; min-height:30vh; background:hwb(0 100% 0%); }
+.hero-content { flex:1; max-width:50%; font-family:'Montserrat',sans-serif; }
+.hero-content h1 { font-size:3rem; margin-bottom:20px; color:#333; }
+.hero-content h2 { font-size:2.5rem; margin-bottom:20px; color:#333; }
+.hero-content h1, .hero-content h2 { text-align:center; }
+.hero-content p { font-size:1.2rem; margin-bottom:30px; text-align:center; color:#555; }
+.hero-image { flex:1; display:flex; justify-content:flex-end; }
+.hero-image img { max-width:50%; border-radius:12px; }
+.text-section { padding: 20px 20px; text-align: center; }
+.text-section h2 { font-size: 24px; margin-bottom: 15px; }
+.text-section p { max-width: 1000px; margin: 0 auto; line-height: 1.6; }
+html { scroll-behavior:smooth; }
+.btn-wrapper { text-align:center; margin-top:10px; }
+.btn { display:inline-block; padding:12px 24px; background:#000; color:#fff; text-decoration:none; border-radius:8px; font-weight:bold; transition:0.3s; text-align:center}
+.btn:hover { background:#333; }
+.katalog { text-align: center; padding: 20px; }
+.produk-container{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; justify-items: center; margin-top: 20px; max-width: 1200px; margin-left: auto; margin-right: auto; padding: 10px; box-sizing: border-box; } .produk { text-align: center; }.produk img { width: 220px; height: auto; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: block; margin: 0 auto 10px; } 
+.produk p { margin-top: 10px; font-weight: bold; text-align: center; }
+
+    .section {padding:60px 20px;max-width:1200px;margin:auto;}
+    ul{list-style:none;margin:0;padding:0;background:#00000000}ul li{display:inline-block;position:relative}ul li a{display:block;padding:12px 20px;color:white;text-decoration:none}ul li a:hover{background:#444}ul li ul{display:none;position:absolute;background:#444;padding:0;margin:0;min-width:180px;z-index:99}ul li ul li{display:block}ul li.open>ul{display:block}
+    footer {background:#111;color:#eee;text-align:center;padding:20px;}
+    button {background:#1a1a1a;color:#fff;padding:10px 20px;border:none;border-radius:6px;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+  <header>
+    <div class="logo">
+      <!-- GANTI dengan logo toko kamu -->
+      <img src="logo transparan.png" alt="Logo WALLPANELSOC"style="object-fit:contain;border: radius 0;";>
+    </div>
+    <nav>
+ <ul>
+    <li><a href="index.html">Beranda</a></li>
+    <li id="produkMenu">
+      <a href="#">Produk</a>
+      <ul>
+        <li><a href="spc.html">SPC Flooring</a></li>
+        <li><a href="wpc.html">WPC</a></li>
+        <li><a href="wallboard.html">Wallboard</a></li>
+        <li><a href="uvboard.html">UV Board</a></li>
+        <li><a href="3dwallpanel.html">3D Wallpanel</a></li>
+        <li><a href="uvsticker.html">UV Sticker</a></li>
+      </ul>
+    </li>
+    <li><a href="#tentang">Tentang Kami</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+    <li><a href="#layanan">Layanan</a></li>
+  </ul>
+
+  <script>
+    // Supaya dropdown muncul saat di-klik, bukan hover
+    const produkMenu = document.getElementById("produkMenu");
+    const produkLink = produkMenu.querySelector("a");
+
+    produkLink.addEventListener("click", function(e) {
+      e.preventDefault(); // biar tidak langsung reload
+      produkMenu.classList.toggle("open");
+    });
+
+    // Tutup dropdown kalau klik di luar menu
+    document.addEventListener("click", function(e) {
+      if (!produkMenu.contains(e.target)) {
+        produkMenu.classList.remove("open");
+      }
+    });
+  </script>
+    </nav>
+     <div class="social-icons">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>SPC Flooring</h1>
+        <h2>(Stone Polymer Composite)</h2>
+    <p>Hadirkan nuansa elegan dengan lantai SPC yang kuat, tahan air, dan mudah perawatan.</p>
+  </div>
+  <div class="hero-image">
+    <img src="hero2.jpg" alt="Lantai SPC" />
+  </div>
+</section>
+<section class="text-section">
+  <div class="container">
+    <p>
+    SPC Flooring menjadi pilihan favorit untuk hunian maupun komersial karena memadukan kekuatan lantai batu dan keindahan lantai kayu dalam satu produk. 
+    Dengan harga yang terjangkau dan perawatan mudah, SPC adalah investasi terbaik untuk tampilan lantai rumah Anda.
+    </p>
+  </div>
+</section>
+<div class="btn-wrapper">
+  <a href="#katalog" class="btn">OUR CATALOGUE</a>
+</div>
+
+<!-- Section Katalog -->
+<section id="katalog" style="padding:50px; text-align:center; background:#f9f9f9;">
+  <h2>Katalog SPC</h2>
+  <div class="produk-container">
+    <div class="produk-card">
+      <img src="GC2 GOLDEN MAPLE.png" alt="SPC Motif Kayu" class="produk-img">
+      <h3>GC2 GOLDEN MAPLE</h3>
+      <p>Ukuran: 122 x 18 cm<br>Tebal: 4 mm</p>
+      <a href="https://wa.me/6281393647702?text=Halo,%20saya%20mau%20pesan%20SPC%20GC2%20GOLDEN%20MAPLE" class="btn">Beli di WhatsApp</a>
+    </div>
+    <div class="produk-card">
+      <img src="GC3 WHITE WASH.png" alt="SPC Motif Kayu" class="produk-img">
+      <h3>GC3 WHITE WASH</h3>
+      <p>Ukuran: 122 x 18 cm<br>Tebal: 4 mm</p>
+      <a href="https://wa.me/6281393647702?text=Halo,%20saya%20mau%20pesan%20SPC%20GC3%20WHITE%20WASH" class="btn">Beli di WhatsApp</a>
+    </div>
+<div class="produk-card">
+      <img src="GC4 MERBAU OAK.png" alt="SPC Motif Kayu" class="produk-img">
+      <h3>GC4 MERBAU OAK</h3>
+      <p>Ukuran: 180x1220mm<br>Tebal: 5mm<br>10pcs/2,2m2</p>
+      <a href="https://wa.me/6281393647702?text=Halo,%20saya%20mau%20pesan%20SPC%20GC3%20WHITE%20WASH" class="btn">Beli di WhatsApp</a>
+    </div>
+  </div>
+</section>
+<section id="layanan" class="section">
+    <h2 style="text-align:center;margin-bottom:30px;">Layanan</h2>
+    <!-- GANTI daftar layanan sesuai toko -->
+    <p style="text-align:center;">Konsultasi desain, pemasangan wallpanel, dan pengiriman cepat ke seluruh Indonesia.</p>
+  </section>
+
+  <section id="tentang" class="section">
+    <h2 style="text-align:center;margin-bottom:30px;">Tentang Kami</h2>
+    <!-- GANTI deskripsi tentang toko -->
+    <p style="text-align:center;max-width:800px;margin:auto;">
+      WALLPANELSOC adalah penyedia wallpanel modern dengan berbagai pilihan material dan desain untuk kebutuhan rumah, kantor, maupun proyek besar.
+    </p>
+  </section>
+
+  <section id="kontak" class="section">
+    <h2 style="text-align:center;margin-bottom:30px;">Kontak</h2>
+    <p style="text-align:center;">Hubungi kami untuk informasi dan pemesanan:</p>
+    <!-- GANTI nomor WhatsApp dan email -->
+    <p style="text-align:center;">📞 +62 812 3456 7890 | ✉️ info@wallpanelsoc.com</p>
+  </section>
+
+  <footer>
+    <!-- GANTI nama toko kalau perlu -->
+    <p>&copy; 2025 WALLPANELSOC. Semua Hak Dilindungi.</p>
+  </footer>
+</body>
+</html>

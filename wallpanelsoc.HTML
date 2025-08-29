@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WALLPANELSOC</title>
+  <meta name="description" content="Toko wallpanel — katalog, detail produk, dan kontak cepat (WA)." />
+  <style>
+    /* Reset & basic */
+    :root{--accent:#0f766e;--muted:#6b7280;--card:#ffffff;--bg:#f8fafc}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:var(--bg); color:#0f172a}
+    a{color:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:12px;align-items:center;flex-direction:row}
+    .logo{;width: 80px;height: 80px;;;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:700}
+    nav a{margin-left:16px;text-decoration:none;color:var(--muted);font-weight:600}
+
+    /* Hero */
+    .hero{display:flex;gap:24px;align-items:center;padding:28px;background:linear-gradient(180deg, #ecfeff00, #ecfeff);border-radius:10px}
+    .hero-text h1{margin:0;font-size:28px}
+    .hero-text p{margin:8px 0 0;color:var(--muted)}
+    .cta{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:8px;background:var(--accent);color:white;text-decoration:none;font-weight:700}
+
+    /* Grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:20px}
+    .card{background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.06);overflow:hidden}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .card h3{margin:10px 0 4px;font-size:16px}
+    .price{color:var(--accent);font-weight:700}
+    .buy-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
+    .btn{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700;border:1px solid rgba(15,118,110,0.12)}
+    .btn-outline{background:transparent}
+    .btn-primary{background:var(--accent);color:#fff;border:none}
+
+    /* Footer */
+    footer{margin-top:30px;padding:20px 0;color:var(--muted);text-align:center}
+
+    /* Modal */
+    .modal-backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.5);padding:24px}
+    .modal{background:white;padding:18px;max-width:760px;width:100%;border-radius:12px;box-shadow:0 20px 60px rgba(2,6,23,0.4)}
+    .modal .row{display:flex;gap:16px}
+    .modal img{width:320px;height:220px;object-fit:cover;border-radius:8px}
+    .close{background:#eee;border-radius:8px;padding:6px 10px;cursor:pointer}
+
+    /* Responsive */
+    @media (max-width:700px){
+      .hero{flex-direction:column;align-items:flex-start}
+      .modal .row{flex-direction:column}
+      .modal img{width:100%;height:200px}
+    }
+
+    /* tiny helper */
+    .muted{color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="logo jadi.png" alt="Logo WallPanelSoc" style="width: 80px;;%;height: 80px;;%;object-fit:contain;border-radius:8px;">
+      </div>
+      <nav>
+        <a href="#products">Produk</a>
+        <a href="#about">Tentang</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Wallpanel premium untuk tiap ruangan</h1>
+        <p>Desain modern, bahan tahan lama, pemasangan cepat. Lihat katalog kami di bawah dan pesan via WhatsApp.</p>
+        <a class="cta" href="#products">Lihat Produk</a>
+      </div>
+      <div style="margin-left:auto">
+        <img src="hero.jpg" alt="hero" style="border-radius:8px;max-width:320px">
+      </div>
+    </section>
+
+    <section id="products">
+      <h2 style="margin-top:20px">Produk Unggulan</h2>
+      <div class="grid" id="productGrid">
+        <!-- cards akan diisi oleh JS -->
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 style="margin-top:26px">Tentang Kami</h2>
+      <p class="muted">Wallpanelsoc menyediakan WPC, SPC, Vinyl, Wallboard, Uv Board, 3D Wallpanel, Dll berkualitas, cocok untuk rumah, kantor, dan kafe. Garansi pemasangan dan bahan.</p>
+    </section>
+
+    <section id="contact">
+      <h2 style="margin-top:26px">Kontak</h2>
+      <p>Hubungi via WhatsApp untuk order cepat:</p>
+      <a class="btn btn-primary" href="https://wa.me/6281393647702?text=Halo%2C%20saya%20ingin%20info%20wallpanel%20" target="_blank">Chat WhatsApp</a>
+    </section>
+
+    <footer>
+      &copy; <span id="year"></span> Wallpanelsoc — Semua hak dilindungi
+    </footer>
+  </div>
+
+  <!-- modal -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong>Detail Produk</strong>
+        <button class="close" id="closeModal">Tutup</button>
+      </div>
+      <div class="row">
+        <img id="modalImg" src="" alt="produk detail">
+        <div>
+          <h3 id="modalTitle">Title</h3>
+          <div class="muted" id="modalDesc">Deskripsi singkat produk.</div>
+          <div style="margin-top:12px"><span class="price" id="modalPrice">Rp 0</span></div>
+          <div style="margin-top:16px;display:flex;gap:8px">
+            <a id="waOrder" class="btn btn-primary" href="#" target="_blank">Pesan via WA</a>
+            <a id="moreInfo" class="btn btn-outline" href="#">Info</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // sample data produk - ganti sesuai katalog kamu
+    const products = [
+      {id:1,title:'Wallpanel WL 1002',price:'75.000',img:'WL1002.png',desc:'Motif kayu natural, mudah dipasang, cocok untuk ruang tamu.'},
+      {id:2,title:'Wallpanel 3D Geometric',price:'350.000',img:'https://via.placeholder.com/600x400?text=3D+Geometric',desc:'Desain 3D modern, memberi tekstur dan kedalaman pada dinding.'},
+      {id:3,title:'Wallpanel WPC Putih',price:'250.000',img:'https://via.placeholder.com/600x400?text=WPC+White',desc:'Tahan air, cocok untuk area lembab seperti dapur.'},
+      {id:4,title:'Wallpanel Minimalis Grey',price:'310.000',img:'https://via.placeholder.com/600x400?text=Minimal+Grey',desc:'Warna netral untuk berbagai gaya interior.'}
+    ];
+
+    const grid = document.getElementById('productGrid');
+    products.forEach(p=>{
+      const card = document.createElement('div');
+      card.className='card';
+      card.innerHTML = `
+        <img src="${p.img}" alt="${p.title}">
+        <h3>${p.title}</h3>
+        <div class="muted">${p.desc}</div>
+        <div class="buy-row">
+          <div class="price">Rp ${p.price}</div>
+          <div style="margin-left:auto;display:flex;gap:8px">
+            <button class="btn" data-id="${p.id}" onclick="openDetail(${p.id})">Detail</button>
+            <a class="btn btn-primary" href="https://wa.me/6281393647702?text=Halo%20saya%20mau%20pesan%20${encodeURIComponent(p.title)}" target="_blank">Beli</a>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // modal logic
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalPrice = document.getElementById('modalPrice');
+    const waOrder = document.getElementById('waOrder');
+    function openDetail(id){
+      const p = products.find(x=>x.id===id);
+      modalImg.src = p.img;
+      modalTitle.textContent = p.title;
+      modalDesc.textContent = p.desc;
+      modalPrice.textContent = 'Rp ' + p.price;
+      waOrder.href = `https://wa.me/6281393647702?text=Halo%20saya%20mau%20pesan%20${encodeURIComponent(p.title)}%20(ID%3A${p.id})`;
+      modal.style.display = 'flex';
+    }
+    document.getElementById('closeModal').onclick = ()=> modal.style.display='none';
+    modal.addEventListener('click', e=>{ if(e.target===modal) modal.style.display='none'; });
+
+    // small helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
